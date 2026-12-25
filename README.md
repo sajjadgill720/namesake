@@ -33,8 +33,17 @@ Then open http://localhost:5173
 
 ## Add your own picture
 
-No pictures come with this code. Make a folder called `assets` and save yours in it as `my-picture.png`, then set where its eyes are in `src/picture.js`.
-Until then the page shows the winking portrait, which is made entirely in code.
+No pictures come with this code. Make a folder called `assets`, save a PNG or JPG in it as `my-picture.png`, and reload the page. That is all.
+A clear, close face with good light works best. Your picture never leaves your computer.
+Until you add one, the page shows the winking portrait, which is made entirely in code.
+
+**Optional:** small hearts sit between the names. To keep them off the eyes, save this next to the picture as `my-picture.json`:
+
+```json
+{ "eyes": [0.35, 0.60, 0.65, 0.60], "zone": [0.10, 0.05] }
+```
+
+`eyes` is how far across and how far up each eye is (left eye, then right eye), from 0 to 1, starting at the bottom left corner. `zone` is half the size of an eye.
 
 ## Where things are
 
