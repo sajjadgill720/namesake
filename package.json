@@ -1,0 +1,11 @@
+{
+  "name": "pookie-eyes",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Realistic eyes, generated in code and drawn entirely out of pookie words.",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

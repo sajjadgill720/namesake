@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pookie eyes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ff8fb8' d='M16 28C-6 13 7-1 16 8c9-9 22 5 0 20z'/></svg>">
+<style>
+  :root { --paper: #ededed; --ink: #1c1c1c; --glow: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font: 700 1rem/1.3 "Arial Rounded MT", "Arial Rounded MT Bold", "Nunito", ui-rounded, system-ui, sans-serif; color: var(--paper); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .controls {
+    position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); translate: -50% 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem;
+    width: min(46rem, calc(100% - 2rem)); transition: opacity .35s;
+  }
+  .controls.hidden:not(:focus-within) { opacity: 0; pointer-events: none; }
+  form { flex: 1 1 19rem; display: flex; background: var(--paper); border-radius: 1.6rem; padding: .25rem; }
+  input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; padding: .55rem .5rem .55rem 1rem; outline: 0; }
+  input::placeholder { color: #636363; opacity: 1; }
+  form:focus-within { box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--glow); }
+  button { border: 0; border-radius: 1.4rem; padding: .7rem 1.1rem; font: inherit; cursor: pointer; background: #2b2b2b; color: var(--paper); }
+  button:hover { background: #424242; }
+  form button { background: var(--ink); color: #fff; padding-block: .5rem; }
+  form button:hover { background: #424242; }
+  button:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [hidden] { display: none; }
+  .problem { display: none; position: fixed; inset: 0; margin: auto; height: max-content; max-width: 32rem; padding: 1.5rem; text-align: center; }
+  .failed .problem { display: block; } .failed canvas, .failed .controls { display: none; }
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="A black and white portrait drawn out of thousands of tiny names."></canvas>
+<div class="controls">
+  <form autocomplete="off">
+    <label class="sr" for="words">Names the picture is made of, separated by commas</label>
+    <input id="words" placeholder="names, separated by commas" maxlength="600">
+    <button>Use these names</button>
+  </form>
+  <button id="swap" type="button">Winking portrait</button>
+  <button id="wink" type="button">Wink</button>
+  <button id="scatter" type="button">Scatter</button>
+</div>
+<p class="sr" id="say" role="status"></p>
+<p class="problem"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

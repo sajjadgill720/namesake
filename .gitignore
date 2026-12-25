@@ -1,0 +1,9 @@
+node_modules/
+
+# Personal pictures (the README says what goes here)
+assets/
+/*.png
+/*.jpg
+/*.jpeg
+
+.env
